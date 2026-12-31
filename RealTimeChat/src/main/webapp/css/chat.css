@@ -1,0 +1,213 @@
+.chat-window {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 130px);
+    background: #e9edef url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60"><rect width="60" height="60" fill="%23e9edef"/></svg>');
+}
+
+/* ===== Header ===== */
+.chat-header {
+    display: flex;
+    align-items: center;
+    background: linear-gradient(90deg, var(--dark-green), var(--primary-green));
+    color: var(--white);
+    padding: 0.75rem 1.25rem;
+    box-shadow: var(--shadow-soft);
+}
+
+.chat-header .back-btn {
+    color: var(--white);
+    font-size: 1.2rem;
+    margin-right: 1rem;
+}
+
+#statusText {
+    font-size: 0.8rem;
+}
+
+.message-search-box {
+    width: 220px;
+}
+
+.message-search-box input {
+    border-radius: 20px 0 0 20px;
+}
+
+.message-search-box .input-group-text {
+    border-radius: 0 20px 20px 0;
+}
+
+/* ===== Body / Message list ===== */
+.chat-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.5rem 4%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.message-row {
+    display: flex;
+    animation: fadeIn 0.25s ease-out;
+}
+
+.message-row.sent {
+    justify-content: flex-end;
+}
+
+.message-row.received {
+    justify-content: flex-start;
+}
+
+.message-bubble {
+    max-width: 65%;
+    padding: 0.55rem 0.85rem;
+    border-radius: var(--radius-md);
+    position: relative;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    word-wrap: break-word;
+}
+
+.message-row.sent .message-bubble {
+    background: var(--accent-green);
+    border-top-right-radius: 2px;
+}
+
+.message-row.received .message-bubble {
+    background: var(--white);
+    border-top-left-radius: 2px;
+}
+
+.message-text {
+    font-size: 0.95rem;
+    white-space: pre-wrap;
+}
+
+.message-meta {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    margin-top: 2px;
+}
+
+.message-time {
+    font-size: 0.68rem;
+    color: #667781;
+}
+
+.edited-tag {
+    font-size: 0.65rem;
+    color: #888;
+    font-style: italic;
+}
+
+.msg-actions {
+    display: none;
+    gap: 8px;
+    font-size: 0.7rem;
+    color: #667781;
+    cursor: pointer;
+}
+
+.message-bubble:hover .msg-actions {
+    display: inline-flex;
+}
+
+.msg-actions i:hover {
+    color: var(--primary-green);
+}
+
+.file-attachment {
+    background: rgba(0, 0, 0, 0.04);
+    padding: 6px 10px;
+    border-radius: 8px;
+    color: var(--dark-green);
+    font-size: 0.85rem;
+}
+
+/* ===== Footer / Composer ===== */
+.chat-footer {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    background: var(--white);
+    border-top: 1px solid #eee;
+    position: relative;
+}
+
+.icon-btn {
+    background: transparent;
+    border: none;
+    color: #667781;
+    font-size: 1.2rem;
+    padding: 0.4rem;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+}
+
+.icon-btn:hover {
+    background: var(--accent-green);
+    color: var(--dark-green);
+}
+
+.send-btn {
+    background: var(--primary-green);
+    color: var(--white);
+}
+
+.send-btn:hover {
+    background: var(--dark-green);
+    color: var(--white);
+}
+
+#messageInput {
+    flex: 1;
+    border-radius: 30px;
+    padding: 0.6rem 1.1rem;
+    border: 1px solid #ddd;
+}
+
+#messageInput:focus {
+    box-shadow: none;
+    border-color: var(--primary-green);
+}
+
+.emoji-picker {
+    position: absolute;
+    bottom: 60px;
+    left: 20px;
+    background: var(--white);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+    padding: 0.5rem;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 4px;
+    max-width: 320px;
+    z-index: 1000;
+}
+
+.emoji-picker span {
+    cursor: pointer;
+    font-size: 1.2rem;
+    text-align: center;
+    padding: 4px;
+    border-radius: 6px;
+}
+
+.emoji-picker span:hover {
+    background: var(--accent-green);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .message-bubble {
+        max-width: 82%;
+    }
+    .message-search-box {
+        display: none !important;
+    }
+}
